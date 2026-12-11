@@ -1,11 +1,22 @@
+import { useState } from "react";
 import { AppSidebar } from '@/components/AppSidebar'
+import { PromptComposer } from '@/components/PromptComposer'
 
 import {
   SidebarProvider,
   SidebarTrigger,
 } from '@/components/ui/sidebar'
 
+
 function App() {
+  const [messages, setMessages] = useState([]);
+
+  function handleNewMessage(message) {
+    setMessages(previous => [...previous, message]);
+  }
+
+  console.log(messages);
+
   return (
     <SidebarProvider>
 
@@ -20,10 +31,13 @@ function App() {
           </span>
         </header>
 
-        <div className="flex flex-1 items-center justify-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-6 px-4">
           <h1 className="text-3xl font-semibold">
             What can I help with?
           </h1>
+
+          <PromptComposer onSubmit={handleNewMessage} />
+
         </div>
 
       </main>
