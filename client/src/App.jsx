@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { AppSidebar } from '@/components/AppSidebar'
 import { PromptComposer } from '@/components/PromptComposer'
+import { ChatMessage } from "./components/ChatMessage";
 
 import {
   SidebarProvider,
@@ -14,8 +15,6 @@ function App() {
   function handleNewMessage(message) {
     setMessages(previous => [...previous, message]);
   }
-
-  console.log(messages);
 
   return (
     <SidebarProvider>
@@ -35,6 +34,13 @@ function App() {
           <h1 className="text-3xl font-semibold">
             What can I help with?
           </h1>
+
+          {messages.map((message, index) => (
+            <ChatMessage
+              key={index}
+              message={message}
+            />
+          ))}
 
           <PromptComposer onSubmit={handleNewMessage} />
 
